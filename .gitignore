@@ -1,0 +1,18 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (falls später verwendet)
+node_modules/
+*.log
+
+# Misc
+.env
+.env.local
