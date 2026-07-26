@@ -3,152 +3,401 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PDF Komprimierung</title>
+  <title>Kompri – Komprimieren &amp; Konvertieren, 100% lokal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234F46E5'/%3E%3Cpath d='M8 8l4 4-4 4M16 8l-4 4 4 4' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app">
+  <div class="shell">
 
-    <header class="header">
-      <div class="header-content">
-        <div class="title-group">
-          <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="16" y1="13" x2="8" y2="13"/>
-            <line x1="16" y1="17" x2="8" y2="17"/>
-            <polyline points="10 9 9 9 8 9"/>
-          </svg>
-          <h1>PDF Komprimierung</h1>
-        </div>
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="none">
+          <rect width="24" height="24" rx="6" fill="url(#brandGrad)"/>
+          <path d="M8 8l4 4-4 4M16 8l-4 4 4 4" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="24" y2="24">
+              <stop offset="0" stop-color="#4F46E5"/>
+              <stop offset="1" stop-color="#7C3AED"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">Kompri</span>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <nav class="nav">
+        <button class="nav-item" data-tool="images">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          <span>Bilder komprimieren</span>
+        </button>
+        <button class="nav-item active" data-tool="pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>PDF komprimieren</span>
+        </button>
+        <button class="nav-item" data-tool="convert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span>Format konvertieren</span>
+        </button>
+        <button class="nav-item" data-tool="zip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+          <span>Dateien zippen</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
         <div class="privacy-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
           </svg>
-          100% lokal &mdash; Keine Daten verlassen deinen Browser
+          100% lokal – keine Uploads
         </div>
       </div>
-    </header>
+    </aside>
 
-    <main class="main">
+    <!-- ── Main content ── -->
+    <main class="content">
 
-      <!-- Drop Zone -->
-      <div class="drop-zone" id="dropZone">
-        <div class="drop-zone-inner">
-          <svg class="drop-icon" viewBox="0 0 64 64" fill="none">
-            <rect x="8" y="4" width="36" height="48" rx="4" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="2"/>
-            <rect x="16" y="16" width="36" height="48" rx="4" fill="#E0E7FF" stroke="#818CF8" stroke-width="2"/>
-            <rect x="24" y="10" width="36" height="48" rx="4" fill="white" stroke="#6366F1" stroke-width="2"/>
-            <line x1="32" y1="28" x2="32" y2="44" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
-            <polyline points="26,34 32,28 38,34" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <p class="drop-title">PDFs hier ablegen</p>
-          <p class="drop-sub">oder</p>
-          <button class="btn-select" id="selectBtn">Dateien auswählen</button>
-          <p class="drop-hint">Mehrere Dateien gleichzeitig möglich</p>
-          <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple hidden>
-        </div>
-      </div>
-
-      <!-- Compression Level -->
-      <div class="card" id="settingsCard">
-        <p class="section-label">Kompressionsstufe</p>
-        <div class="level-grid">
-          <label class="level-opt">
-            <input type="radio" name="level" value="low">
-            <span class="level-pill">
-              <span class="level-icon">🔆</span>
-              <span class="level-name">Niedrig</span>
-              <span class="level-desc">~10–30% kleiner<br>Höchste Qualität</span>
-            </span>
-          </label>
-          <label class="level-opt">
-            <input type="radio" name="level" value="medium" checked>
-            <span class="level-pill recommended">
-              <span class="level-rec-tag">Empfohlen</span>
-              <span class="level-icon">⚖️</span>
-              <span class="level-name">Mittel</span>
-              <span class="level-desc">~30–60% kleiner<br>Gute Qualität</span>
-            </span>
-          </label>
-          <label class="level-opt">
-            <input type="radio" name="level" value="high">
-            <span class="level-pill">
-              <span class="level-icon">🗜️</span>
-              <span class="level-name">Hoch</span>
-              <span class="level-desc">~60–80% kleiner<br>Mittlere Qualität</span>
-            </span>
-          </label>
-          <label class="level-opt">
-            <input type="radio" name="level" value="max">
-            <span class="level-pill">
-              <span class="level-icon">⚡</span>
-              <span class="level-name">Maximum</span>
-              <span class="level-desc">~80–90% kleiner<br>Niedrige Qualität</span>
-            </span>
-          </label>
-        </div>
-      </div>
-
-      <!-- File List -->
-      <div class="card" id="fileListCard" style="display:none">
-        <div class="list-header">
-          <p class="section-label" id="fileCountLabel">Dateien</p>
-          <button class="btn-text-danger" id="clearBtn">Alle entfernen</button>
+      <!-- ══ Bilder komprimieren ══ -->
+      <section class="tool-panel" id="tool-images">
+        <div class="tool-header tool-header-images">
+          <h1>Bilder komprimieren</h1>
+          <p>JPG, PNG, WebP &amp; mehr verkleinern – Qualität und Größe selbst bestimmen.</p>
         </div>
 
-        <div class="table-wrap">
-          <table class="file-table">
-            <thead>
-              <tr>
-                <th>Dateiname</th>
-                <th>Original</th>
-                <th class="col-compressed">Komprimiert</th>
-                <th>Ersparnis</th>
-                <th>Status</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody id="fileTableBody"></tbody>
-          </table>
-        </div>
-
-        <div class="action-bar">
-          <button class="btn-primary" id="compressAllBtn">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16">
-              <path d="M10 2v12M5 9l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M3 17h14" stroke-linecap="round"/>
+        <div class="drop-zone" id="img-dropZone">
+          <div class="drop-zone-inner">
+            <svg class="drop-icon" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="12" width="48" height="40" rx="4" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2"/>
+              <circle cx="22" cy="26" r="4" fill="#34D399"/>
+              <path d="M12 46l14-14 10 10 8-8 10 10" stroke="#059669" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            Alle komprimieren
-          </button>
-          <button class="btn-secondary" id="downloadAllBtn" disabled>
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16">
-              <path d="M4 16h12M10 3v10M6 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Alle als ZIP laden
-          </button>
-          <span class="summary-text" id="summaryText"></span>
+            <p class="drop-title">Bilder hier ablegen</p>
+            <p class="drop-sub">oder</p>
+            <button class="btn-select btn-select-images" id="img-selectBtn">Dateien auswählen</button>
+            <p class="drop-hint">JPG, PNG, WebP, GIF, BMP – mehrere gleichzeitig</p>
+            <input type="file" id="img-fileInput" accept="image/*" multiple hidden>
+          </div>
         </div>
-      </div>
+
+        <div class="card">
+          <p class="section-label">Einstellungen</p>
+          <div class="settings-row">
+            <div class="setting-block">
+              <label class="setting-label" for="img-quality">Qualität <span id="img-quality-value">75%</span></label>
+              <input type="range" id="img-quality" min="10" max="95" value="75" class="slider slider-images">
+            </div>
+            <div class="setting-block">
+              <label class="setting-label" for="img-format">Ausgabeformat</label>
+              <select id="img-format" class="select-input">
+                <option value="original">Original beibehalten</option>
+                <option value="jpeg">JPEG</option>
+                <option value="webp">WebP</option>
+                <option value="png">PNG</option>
+              </select>
+            </div>
+            <div class="setting-block">
+              <label class="setting-label" for="img-maxdim">Max. Breite/Höhe (px)</label>
+              <input type="number" id="img-maxdim" class="select-input" placeholder="unbegrenzt" min="0" step="100">
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="img-listCard" style="display:none">
+          <div class="list-header">
+            <p class="section-label" id="img-count">Dateien</p>
+            <button class="btn-text-danger" id="img-clearBtn">Alle entfernen</button>
+          </div>
+          <div class="table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr><th>Datei</th><th>Original</th><th class="col-compressed">Komprimiert</th><th>Ersparnis</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="img-tableBody"></tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="btn-primary btn-primary-images" id="img-processBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M10 2v12M5 9l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h14" stroke-linecap="round"/></svg>
+              Alle komprimieren
+            </button>
+            <button class="btn-secondary" id="img-downloadAllBtn" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M4 16h12M10 3v10M6 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Alle als ZIP laden
+            </button>
+            <span class="summary-text" id="img-summary"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ PDF komprimieren ══ -->
+      <section class="tool-panel active" id="tool-pdf">
+        <div class="tool-header tool-header-pdf">
+          <h1>PDF komprimieren</h1>
+          <p>PDFs verkleinern und dabei die Lesbarkeit im Griff behalten.</p>
+        </div>
+
+        <div class="drop-zone" id="pdf-dropZone">
+          <div class="drop-zone-inner">
+            <svg class="drop-icon" viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="4" width="36" height="48" rx="4" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="2"/>
+              <rect x="16" y="16" width="36" height="48" rx="4" fill="#E0E7FF" stroke="#818CF8" stroke-width="2"/>
+              <rect x="24" y="10" width="36" height="48" rx="4" fill="white" stroke="#6366F1" stroke-width="2"/>
+              <line x1="32" y1="28" x2="32" y2="44" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+              <polyline points="26,34 32,28 38,34" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="drop-title">PDFs hier ablegen</p>
+            <p class="drop-sub">oder</p>
+            <button class="btn-select" id="pdf-selectBtn">Dateien auswählen</button>
+            <p class="drop-hint">Mehrere Dateien gleichzeitig möglich</p>
+            <input type="file" id="pdf-fileInput" accept=".pdf,application/pdf" multiple hidden>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Kompressionsstufe</p>
+          <div class="level-grid">
+            <label class="level-opt">
+              <input type="radio" name="pdf-level" value="low">
+              <span class="level-pill"><span class="level-icon">🔆</span><span class="level-name">Niedrig</span><span class="level-desc">~10–30% kleiner<br>Höchste Qualität</span></span>
+            </label>
+            <label class="level-opt">
+              <input type="radio" name="pdf-level" value="medium" checked>
+              <span class="level-pill recommended"><span class="level-rec-tag">Empfohlen</span><span class="level-icon">⚖️</span><span class="level-name">Mittel</span><span class="level-desc">~30–60% kleiner<br>Gute Qualität</span></span>
+            </label>
+            <label class="level-opt">
+              <input type="radio" name="pdf-level" value="high">
+              <span class="level-pill"><span class="level-icon">🗜️</span><span class="level-name">Hoch</span><span class="level-desc">~60–80% kleiner<br>Mittlere Qualität</span></span>
+            </label>
+            <label class="level-opt">
+              <input type="radio" name="pdf-level" value="max">
+              <span class="level-pill"><span class="level-icon">⚡</span><span class="level-name">Maximum</span><span class="level-desc">~80–90% kleiner<br>Niedrige Qualität</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" id="pdf-listCard" style="display:none">
+          <div class="list-header">
+            <p class="section-label" id="pdf-count">Dateien</p>
+            <button class="btn-text-danger" id="pdf-clearBtn">Alle entfernen</button>
+          </div>
+          <div class="table-wrap">
+            <table class="file-table">
+              <thead>
+                <tr><th>Dateiname</th><th>Original</th><th class="col-compressed">Komprimiert</th><th>Ersparnis</th><th>Status</th><th></th></tr>
+              </thead>
+              <tbody id="pdf-tableBody"></tbody>
+            </table>
+          </div>
+          <div class="action-bar">
+            <button class="btn-primary" id="pdf-processBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M10 2v12M5 9l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 17h14" stroke-linecap="round"/></svg>
+              Alle komprimieren
+            </button>
+            <button class="btn-secondary" id="pdf-downloadAllBtn" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><path d="M4 16h12M10 3v10M6 9l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Alle als ZIP laden
+            </button>
+            <span class="summary-text" id="pdf-summary"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Format konvertieren (Transformator) ══ -->
+      <section class="tool-panel" id="tool-convert">
+        <div class="tool-header tool-header-convert">
+          <h1>Format konvertieren</h1>
+          <p>Der Transformator: Bildformate wechseln, Bilder zu PDF bündeln, PDFs in Bilder zerlegen.</p>
+        </div>
+
+        <div class="subtabs">
+          <button class="subtab-item active" data-subtool="imgconvert">🎨 Bildformat ändern</button>
+          <button class="subtab-item" data-subtool="i2p">🖼️→📄 Bilder → PDF</button>
+          <button class="subtab-item" data-subtool="p2i">📄→🖼️ PDF → Bilder</button>
+        </div>
+
+        <!-- Sub: Bildformat ändern -->
+        <div class="subtab-panel active" id="subtool-imgconvert">
+          <div class="drop-zone drop-zone-compact" id="conv-dropZone">
+            <div class="drop-zone-inner">
+              <p class="drop-title">Bilder hier ablegen</p>
+              <p class="drop-sub">oder</p>
+              <button class="btn-select btn-select-convert" id="conv-selectBtn">Dateien auswählen</button>
+              <input type="file" id="conv-fileInput" accept="image/*" multiple hidden>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="section-label">Zielformat</p>
+            <select id="conv-format" class="select-input select-wide">
+              <option value="jpeg">JPEG</option>
+              <option value="png">PNG</option>
+              <option value="webp">WebP</option>
+            </select>
+          </div>
+
+          <div class="card" id="conv-listCard" style="display:none">
+            <div class="list-header">
+              <p class="section-label" id="conv-count">Dateien</p>
+              <button class="btn-text-danger" id="conv-clearBtn">Alle entfernen</button>
+            </div>
+            <div class="table-wrap">
+              <table class="file-table">
+                <thead><tr><th>Datei</th><th>Original</th><th class="col-compressed">Ziel</th><th>Status</th><th></th></tr></thead>
+                <tbody id="conv-tableBody"></tbody>
+              </table>
+            </div>
+            <div class="action-bar">
+              <button class="btn-primary btn-primary-convert" id="conv-processBtn">Alle konvertieren</button>
+              <button class="btn-secondary" id="conv-downloadAllBtn" disabled>Alle als ZIP laden</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub: Bilder → PDF -->
+        <div class="subtab-panel" id="subtool-i2p">
+          <div class="drop-zone drop-zone-compact" id="i2p-dropZone">
+            <div class="drop-zone-inner">
+              <p class="drop-title">Bilder hier ablegen</p>
+              <p class="drop-sub">Reihenfolge bestimmt die Seitenfolge im PDF</p>
+              <button class="btn-select btn-select-convert" id="i2p-selectBtn">Dateien auswählen</button>
+              <input type="file" id="i2p-fileInput" accept="image/*" multiple hidden>
+            </div>
+          </div>
+
+          <div class="card" id="i2p-listCard" style="display:none">
+            <div class="list-header">
+              <p class="section-label" id="i2p-count">Bilder</p>
+              <button class="btn-text-danger" id="i2p-clearBtn">Alle entfernen</button>
+            </div>
+            <div class="upload-list" id="i2p-list"></div>
+            <div class="action-bar">
+              <button class="btn-primary btn-primary-convert" id="i2p-createBtn">PDF erstellen</button>
+            </div>
+            <div id="i2p-result"></div>
+          </div>
+        </div>
+
+        <!-- Sub: PDF → Bilder -->
+        <div class="subtab-panel" id="subtool-p2i">
+          <div class="drop-zone drop-zone-compact" id="p2i-dropZone">
+            <div class="drop-zone-inner">
+              <p class="drop-title">PDFs hier ablegen</p>
+              <p class="drop-sub">oder</p>
+              <button class="btn-select btn-select-convert" id="p2i-selectBtn">Dateien auswählen</button>
+              <input type="file" id="p2i-fileInput" accept=".pdf,application/pdf" multiple hidden>
+            </div>
+          </div>
+
+          <div class="card">
+            <p class="section-label">Einstellungen</p>
+            <div class="settings-row">
+              <div class="setting-block">
+                <label class="setting-label" for="p2i-format">Bildformat</label>
+                <select id="p2i-format" class="select-input">
+                  <option value="jpeg">JPEG</option>
+                  <option value="png">PNG</option>
+                </select>
+              </div>
+              <div class="setting-block">
+                <label class="setting-label" for="p2i-scale">Auflösung</label>
+                <select id="p2i-scale" class="select-input">
+                  <option value="1">Niedrig</option>
+                  <option value="1.5" selected>Mittel</option>
+                  <option value="2.5">Hoch</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="p2i-listCard" style="display:none">
+            <div class="list-header">
+              <p class="section-label" id="p2i-count">Dateien</p>
+              <button class="btn-text-danger" id="p2i-clearBtn">Alle entfernen</button>
+            </div>
+            <div class="table-wrap">
+              <table class="file-table">
+                <thead><tr><th>Datei</th><th>Original</th><th class="col-compressed">Seiten</th><th>Status</th><th></th></tr></thead>
+                <tbody id="p2i-tableBody"></tbody>
+              </table>
+            </div>
+            <div class="action-bar">
+              <button class="btn-primary btn-primary-convert" id="p2i-processBtn">Alle konvertieren</button>
+              <button class="btn-secondary" id="p2i-downloadAllBtn" disabled>Alle als ZIP laden</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ Dateien zippen ══ -->
+      <section class="tool-panel" id="tool-zip">
+        <div class="tool-header tool-header-zip">
+          <h1>Dateien zippen</h1>
+          <p>Beliebige Dateiformate zu einem komprimierten ZIP-Archiv bündeln.</p>
+        </div>
+
+        <div class="drop-zone" id="zip-dropZone">
+          <div class="drop-zone-inner">
+            <svg class="drop-icon" viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="18" width="44" height="34" rx="4" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="2"/>
+              <rect x="10" y="10" width="44" height="10" rx="2" fill="#FECDD3" stroke="#FB7185" stroke-width="2"/>
+              <rect x="28" y="24" width="8" height="6" fill="#FB7185"/>
+              <rect x="28" y="34" width="8" height="6" fill="#FB7185"/>
+            </svg>
+            <p class="drop-title">Beliebige Dateien hier ablegen</p>
+            <p class="drop-sub">oder</p>
+            <button class="btn-select btn-select-zip" id="zip-selectBtn">Dateien auswählen</button>
+            <p class="drop-hint">Dokumente, Tabellen, Archive – alles ist möglich</p>
+            <input type="file" id="zip-fileInput" multiple hidden>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="section-label">Kompressionsstufe</p>
+          <select id="zip-level" class="select-input select-wide">
+            <option value="normal" selected>Normal (empfohlen)</option>
+            <option value="fast">Schnell</option>
+            <option value="max">Maximal</option>
+            <option value="store">Nur bündeln, nicht komprimieren</option>
+          </select>
+        </div>
+
+        <div class="card" id="zip-listCard" style="display:none">
+          <div class="list-header">
+            <p class="section-label" id="zip-count">Dateien</p>
+            <button class="btn-text-danger" id="zip-clearBtn">Alle entfernen</button>
+          </div>
+          <div class="upload-list" id="zip-list"></div>
+          <div class="action-bar">
+            <button class="btn-primary btn-primary-zip" id="zip-createBtn">ZIP erstellen</button>
+          </div>
+          <div id="zip-result"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="9" width="14" height="9" rx="2"/><path d="M7 9V6a3 3 0 0 1 6 0v3"/></svg>
+        Alle Dateien werden ausschließlich lokal in deinem Browser verarbeitet. Es werden keinerlei Daten an externe Server übertragen.
+      </footer>
 
     </main>
-
-    <footer class="footer">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-        <rect x="3" y="9" width="14" height="9" rx="2"/>
-        <path d="M7 9V6a3 3 0 0 1 6 0v3"/>
-      </svg>
-      Alle Dateien werden ausschließlich lokal in deinem Browser verarbeitet.
-      Es werden keinerlei Daten an externe Server übertragen.
-    </footer>
-
   </div>
 
   <!-- Libraries via CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <script src="shared.js"></script>
+  <script src="tools/pdf.js"></script>
+  <script src="tools/images.js"></script>
+  <script src="tools/convert.js"></script>
+  <script src="tools/zip.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

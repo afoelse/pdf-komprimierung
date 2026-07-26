@@ -1,58 +1,52 @@
-# PDF Komprimierung – Datenschutzkonform & Lokal
+# Kompri – Komprimieren & Konvertieren, 100% lokal
 
-Eine benutzerfreundliche Web-App zum Komprimieren von PDFs, die **100% lokal im Browser läuft**. Keine Daten verlassen deinen Rechner.
+Ein freundliches Multi-Tool für den Browser: Bilder und PDFs komprimieren, Formate konvertieren und beliebige Dateien zippen – **alles läuft lokal**, nichts verlässt deinen Rechner.
 
-## Features
+## Tools
 
-✨ **Drag & Drop** — PDFs einfach reinziehen  
-📦 **Batch-Verarbeitung** — Mehrere PDFs gleichzeitig  
-🎚️ **4 Kompressionsstufen** — Von niedrig bis Maximum  
-📊 **Größenvergleich** — Original vs. komprimierte Dateien sehen  
-💾 **ZIP-Download** — Alle komprimierten PDFs auf einmal laden  
-🔒 **100% Datenschutz** — Alles lokal, kein Server  
+### 🖼️ Bilder komprimieren
+JPG, PNG, WebP, GIF, BMP verkleinern. Qualität, Zielformat und maximale Kantenlänge frei einstellbar.
 
-## Kompressionsstufen
+### 📄 PDF komprimieren
+4 Kompressionsstufen (Niedrig bis Maximum) – von hoher Qualität bis maximaler Größenreduktion.
 
-| Stufe | Dateigröße | Qualität |
-|-------|-----------|----------|
-| **Niedrig** | ~10–30% kleiner | Höchste Qualität |
-| **Mittel** | ~30–60% kleiner | Gute Qualität (empfohlen) |
-| **Hoch** | ~60–80% kleiner | Mittlere Qualität |
-| **Maximum** | ~80–90% kleiner | Niedrige Qualität |
+### 🔄 Format konvertieren (Transformator)
+- **Bildformat ändern** – JPEG ↔ PNG ↔ WebP
+- **Bilder → PDF** – mehrere Bilder zu einem PDF bündeln, Reihenfolge frei sortierbar
+- **PDF → Bilder** – jede PDF-Seite als JPEG/PNG exportieren (als ZIP)
+
+### 📦 Dateien zippen
+Beliebige Dateiformate (Dokumente, Tabellen, Archive, …) zu einem komprimierten ZIP-Archiv bündeln.
 
 ## Technologie
 
 - **PDF.js** — PDF-Rendering
 - **pdf-lib** — PDF-Erstellung
-- **Canvas API** — Bildkompression
-- **JSZip** — Batch-Download
+- **Canvas API** — Bildverarbeitung & -kompression
+- **JSZip** — ZIP-Erstellung
 
-Alle Bibliotheken werden via CDN geladen. Die PDFs selbst werden **niemals** hochgeladen.
+Alle Bibliotheken werden via CDN geladen (nur JS-Code). Deine Dateien selbst werden **niemals** hochgeladen.
 
 ## Nutzung
 
 1. `index.html` öffnen (Doppelklick oder im Browser)
-2. PDFs per Drag & Drop hinzufügen
-3. Kompressionsstufe wählen
-4. „Alle komprimieren" klicken
-5. Herunterladen (einzeln oder als ZIP)
+2. Gewünschtes Tool in der Seitenleiste wählen
+3. Dateien per Drag & Drop hinzufügen
+4. Einstellungen anpassen und verarbeiten
+5. Einzeln herunterladen oder als ZIP
 
 ## Datenschutz
 
-Alle Verarbeitung erfolgt **lokal im Browser**. Es gibt:
+Alle Verarbeitung erfolgt **lokal im Browser**:
 - ✅ Keine Datenübertragung
 - ✅ Keine Server-Verarbeitung
 - ✅ Keine Speicherung
-- ✅ Keine Tracking oder Cookies
+- ✅ Kein Tracking, keine Cookies
 
 ## Browser-Kompatibilität
 
-Modern browsers (Chrome, Firefox, Safari, Edge, etc.)
+Alle modernen Browser (Chrome, Firefox, Safari, Edge)
 
 ## Lizenz
 
 MIT
-
----
-
-Made with ❤️ for privacy-conscious users
